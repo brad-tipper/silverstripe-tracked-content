@@ -1,0 +1,31 @@
+---
+Name: tracked-content
+# After Elemental, so its block editor already exists when we hide it on managed pages.
+After:
+  - '#elemental'
+---
+SilverStripe\CMS\Model\SiteTree:
+  extensions:
+    TrackedContentManagedRecord: BradTipper\TrackedContent\Extensions\ManagedRecordExtension
+DNADesign\Elemental\Models\BaseElement:
+  extensions:
+    TrackedContentManagedElement: BradTipper\TrackedContent\Extensions\ManagedElementExtension
+SilverStripe\Assets\File:
+  extensions:
+    TrackedContentManagedFile: BradTipper\TrackedContent\Extensions\ManagedFileExtension
+SilverStripe\Dev\Command\DbBuild:
+  extensions:
+    TrackedContentSync: BradTipper\TrackedContent\Extensions\SyncOnBuildExtension
+BradTipper\TrackedContent\TrackedContent:
+  # Required: nothing syncs until the project lists its content folders. See the README.
+  collections: {}
+  # Relative to the project root. Collection folders, taxonomies/ and the shared assets/ folder live here.
+  content_dir: app/content
+  # Media library folder that committed assets are imported into (read-only in the CMS).
+  asset_folder: Managed
+  # Class used for page files whose collection and file do not name one.
+  page_class: Page
+  # Publish records (and their blocks) after syncing, when they are already published or newly created.
+  publish: true
+  # Extra block aliases: alias => class. Aliases are also derived from class names (HeroBlock => hero).
+  types: {}

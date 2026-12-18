@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="silverstripe-tracked-content">
+    <description>PSR-12</description>
+    <file>src</file>
+    <file>tests</file>
+    <arg name="extensions" value="php"/>
+    <arg value="p"/>
+    <!-- Style warnings (such as line length) are shown but do not fail the build -->
+    <config name="ignore_warnings_on_exit" value="1"/>
+    <rule ref="PSR12"/>
+</ruleset>

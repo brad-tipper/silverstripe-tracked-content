@@ -1,0 +1,42 @@
+{
+  "name": "bradtipper/silverstripe-tracked-content",
+  "description": "Configure pages, Elemental blocks, DataObjects and taxonomies from JSON or YAML files committed with the code. Synced on dev/build; what a file sets is read-only in the CMS.",
+  "type": "silverstripe-vendormodule",
+  "license": "BSD-3-Clause",
+  "require": {
+    "php": "^8.3",
+    "silverstripe/framework": "^6.0",
+    "symfony/yaml": "^7.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.3"
+  },
+  "replace": {
+    "bradtipper/silverstripe-elemental-json": "*",
+    "bradtipper/silverstripe-dataobject-json": "*"
+  },
+  "suggest": {
+    "silverstripe/cms": "Pages, and collections of pages under a holder page",
+    "dnadesign/silverstripe-elemental": "Configure a record's blocks with `blocks:`",
+    "dnadesign/silverstripe-elemental-userforms": "Configure form blocks (fields and recipients) from the files; form submissions are never deleted by a sync",
+    "silverstripe/taxonomy": "Taxonomy trees defined in files and referenced from records"
+  },
+  "autoload": {
+    "psr-4": {
+      "BradTipper\\TrackedContent\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "BradTipper\\TrackedContent\\Tests\\": "tests/"
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "config": {
+    "allow-plugins": {
+      "composer/installers": true,
+      "silverstripe/vendor-plugin": true
+    }
+  }
+}
