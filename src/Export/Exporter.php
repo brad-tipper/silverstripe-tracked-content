@@ -21,7 +21,7 @@ use Symfony\Component\Yaml\Yaml;
  */
 class Exporter
 {
-    private const SKIP_FIELDS = ['ID', 'ClassName', 'LastEdited', 'Created', 'Version', 'Sort', 'SortOrder', 'ManagedKey', 'ManagedHash', 'ManagedPath', 'ManagedSource'];
+    private const SKIP_FIELDS = ['ID', 'ClassName', 'LastEdited', 'Created', 'Version', 'Sort', 'SortOrder', 'ManagedKey', 'ManagedHash', 'ManagedPath'];
 
     private const PROTECTED_RELATIONS = ['Submissions', 'Values', 'CustomRules'];
 
@@ -272,7 +272,7 @@ class Exporter
     /** @param array<string, mixed> $data */
     private function dump(array $data): string
     {
-        return "# Configured here and synced to the CMS on dev/build. See the silverstripe-elemental-json README.\n"
+        return "# Configured here and synced to the CMS on dev/build. See the silverstripe-tracked-content README.\n"
             . Yaml::dump($data, 8, 2, Yaml::DUMP_MULTI_LINE_LITERAL_BLOCK | Yaml::DUMP_NULL_AS_TILDE);
     }
 
