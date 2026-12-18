@@ -9,8 +9,6 @@ Configure pages, Elemental blocks, DataObjects and taxonomies from JSON or YAML 
 - Assets are **only committed files**, beside the file that uses them or in a shared folder, imported into a read-only media folder.
 - **Form submissions are never deleted by a sync.**
 
-It replaces `silverstripe-elemental-json` and `silverstripe-dataobject-json`.
-
 ## Install
 
 ```sh
@@ -224,12 +222,3 @@ An invalid file in live is logged and that record keeps its current content, so 
 | `page_class` | `Page` | class for pages whose collection and file do not name one |
 | `publish` | `true` | publish records (and blocks) after syncing, if already published or new |
 | `types` | `{}` | extra block aliases, `alias: Class` |
-
-## Moving from elemental-json and dataobject-json
-
-```sh
-composer remove bradtipper/silverstripe-elemental-json bradtipper/silverstripe-dataobject-json
-composer require bradtipper/silverstripe-tracked-content:^0.1
-```
-
-Rename the config class (`BradTipper\ElementalJson\ElementalJson` or `BradTipper\DataObjectJson\DataObjectJson` to `BradTipper\TrackedContent\TrackedContent`) and merge the two `collections` lists. The first sync adopts each existing page by its URL, updates blocks in place, and leaves form submissions alone. Drop `ManagedRecordExtension` from page classes (pages get it automatically). The old `ManagedSource` and `ManagedHash` columns on pages and the `DataObjectJson_RecordState` table are left behind unused.
